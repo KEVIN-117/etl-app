@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: Etl-db-dw
+    environment:
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: etldb_dw
+    ports:
+      - "5432:5432"
+    volumes:
+      - Etl-db-dw:/var/lib/postgresql/data
+  db_oltp:
+    image: postgres:15
+    container_name: Etl-db-oltp
+    environment:
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD: 12345
+      POSTGRES_DB: etldb_oltp
+    ports:
+      - "5433:5432"
+    volumes:
+      - Etl-db-oltp-data:/var/lib/postgresql/data
+
+volumes:
+  etl-db-dw:
+  etl-db-oltp-data:
