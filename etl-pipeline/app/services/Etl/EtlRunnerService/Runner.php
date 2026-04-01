@@ -108,11 +108,14 @@ class Runner
 
     private function upsert(string $table, array $rows, array $uniqueBy): void
     {
-        DB::table($table)->upsert(
-            $rows,
-            $uniqueBy,
-            array_keys($rows[0]) // columnas a actualizar
-        );
+        foreach ($rows as $row) {
+            $attributes = [];
+            foreach ($uniqueBy as $column) {
+                $attributes[$column] = $row[$column];
+            }
+
+            DB::table($table)->updateOrInsert($attributes, $row);
+        }
     }
 
     private function runDimensions(): void
@@ -237,12 +240,7 @@ class Runner
                 }
 
                 if (!empty($batch)) {
-                    DB::table($targetTable)
-                        ->upsert(
-                            $batch,
-                            $uniqueBy,
-                            array_keys($batch[0])
-                        );
+                    $this->upsert($targetTable, $batch, $uniqueBy);
                 }
             });
 

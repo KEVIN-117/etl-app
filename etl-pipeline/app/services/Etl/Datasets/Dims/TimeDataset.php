@@ -44,7 +44,11 @@ class TimeDataset
                  ) AS d;
         ");
         foreach ($time as $record) {
-            DB::table('dim_tiempos')->insert($this->transform((array) $record));
+            $row = $this->transform((array) $record);
+            DB::table('dim_tiempos')->updateOrInsert(
+                ['date' => $row['date']],
+                $row
+            );
         }
     }
 }

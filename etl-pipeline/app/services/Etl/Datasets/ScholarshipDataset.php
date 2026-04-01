@@ -17,7 +17,7 @@ class ScholarshipDataset
             'job_name' => 'etl_scholarship_dataset',
             'source_table' => 'becas',
             'target_table' => 'fact_becas',
-            'unique_by' => ['']
+            'unique_by' => ['time_id', 'student_id', 'program_id', 'type_id', 'percentage']
         ];
     }
 

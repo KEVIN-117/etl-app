@@ -2,7 +2,6 @@
 
 namespace App\services\Etl\Datasets;
 
-use App\services\Etl\Resolvers\EnrollmentResolver;
 use App\services\Etl\Resolvers\FacultyResolver;
 use App\services\Etl\Resolvers\TimeResolver;
 use App\services\Etl\Resolvers\TypeResolver;
@@ -17,7 +16,7 @@ class TeacherDataset
             'job_name' => 'etl_teacher_dataset',
             'source_table' => 'docentes',
             'target_table' => 'fact_docentes',
-            'unique_by' => ['']
+            'unique_by' => ['time_id', 'faculty_id', 'type_id', 'degree']
         ];
     }
 
