@@ -18,7 +18,7 @@ class Runner
     public function run(string $options, $endDateTime): array
     {
         $this->runDimensions();
-        $response = [];
+        $responses = [];
         foreach ($this->registry->datasets() as $name => $dataset) {
             $definition = $dataset->definition();
 
@@ -36,7 +36,7 @@ class Runner
                 'status' => 'running',
                 'started_at' => now(),
             ]);
-            $response = match ($options) {
+            $responses[$name] = match ($options) {
                 'full' => $this->runDataset($name, $dataset, $sourceTable, $targetTable, $uniqueBy, $runId),
                 'incremental' => $this->runDatasetIncremental($name, $dataset, $sourceTable, $targetTable, $uniqueBy, $jobName, $runId),
                 'range_date' => $this->runDatasetInRangeDate($name, $dataset, $endDateTime, $sourceTable, $targetTable, $uniqueBy, $jobName, $runId),
@@ -45,7 +45,18 @@ class Runner
             // Log the completion of the job
             Log::info("Completed ETL job for dataset: {$name}");
         }
-        return $response;
+
+        $hasFailures = collect($responses)->contains(fn (array $response) => ($response['status'] ?? null) === 'failed');
+
+        return [
+            'status' => $hasFailures ? 'failed' : 'success',
+            'message' => $hasFailures
+                ? 'ETL finished with dataset failures.'
+                : 'ETL finished successfully.',
+            'mode' => $options,
+            'datasets' => $responses,
+            'error' => $hasFailures ? 'One or more datasets failed during ETL execution.' : null,
+        ];
     }
 
     private function runDataset(string $name, $dataset, $sourceTable, $targetTable, $uniqueBy, int $runId): array

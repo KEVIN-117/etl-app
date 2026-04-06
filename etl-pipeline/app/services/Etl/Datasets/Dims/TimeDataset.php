@@ -39,7 +39,7 @@ class TimeDataset
                 NOW() as updated_at
             FROM generate_series(
                          '2015-01-01'::date,
-                         '2035-12-31'::date,
+                         '2026-12-31'::date,
                          '1 day'
                  ) AS d;
         ");
