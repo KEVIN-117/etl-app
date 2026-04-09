@@ -30,7 +30,7 @@ class TypeDataset
         ");
 
         $rows = array_map(fn($record) => $this->transform((array) $record), $typeEnrollment);
-        DB::table('dim_tipos')->insert($rows);
+        $this->storeRows($rows);
 
 
         $typeScholarship = $db::getInstance()->source()->select("
@@ -42,7 +42,7 @@ class TypeDataset
         ");
 
         $rows = array_map(fn($record) => $this->transform((array) $record), $typeScholarship);
-        DB::table('dim_tipos')->insert($rows);
+        $this->storeRows($rows);
 
 
         $typeAdmission = $db::getInstance()->source()->select("
@@ -53,7 +53,7 @@ class TypeDataset
             FROM admisiones
         ");
         $rows = array_map(fn($record) => $this->transform((array) $record), $typeAdmission);
-        DB::table('dim_tipos')->insert($rows);
+        $this->storeRows($rows);
 
         $typeTeacher = $db::getInstance()->source()->select("
             SELECT DISTINCT 'docente' as category,
@@ -63,7 +63,7 @@ class TypeDataset
             FROM docentes
         ");
         $rows = array_map(fn($record) => $this->transform((array) $record), $typeTeacher);
-        DB::table('dim_tipos')->insert($rows);
+        $this->storeRows($rows);
 
         $typeGraduate = $db::getInstance()->source()->select("
             SELECT DISTINCT 'graduado' as category,
@@ -73,6 +73,22 @@ class TypeDataset
             FROM graduados
         ");
         $rows = array_map(fn($record) => $this->transform((array) $record), $typeGraduate);
-        DB::table('dim_tipos')->insert($rows);
+        $this->storeRows($rows);
+    }
+
+    private function storeRows(array $rows): void
+    {
+        foreach ($rows as $row) {
+            DB::table('dim_tipos')->updateOrInsert(
+                [
+                    'category' => $row['category'],
+                    'name' => $row['name'],
+                ],
+                [
+                    'created_at' => $row['created_at'],
+                    'updated_at' => $row['updated_at'],
+                ]
+            );
+        }
     }
 }

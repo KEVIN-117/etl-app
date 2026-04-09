@@ -139,15 +139,13 @@ export function LeadsChart() {
         <h3 className="font-medium text-sm sm:text-base">Leads Gathered</h3>
         <div className="flex items-center gap-2">
           <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button variant="outline" size="sm" className="h-7 gap-1.5">
-                  <HugeiconsIcon icon={Calendar01Icon} className="size-3.5" />
-                  <span className="text-sm">{periodLabels[period]}</span>
-                  <HugeiconsIcon icon={ArrowDown01Icon} className="size-3" />
-                </Button>
-              }
-            />
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="h-7 gap-1.5">
+                <HugeiconsIcon icon={Calendar01Icon} className="size-3.5" />
+                <span className="text-sm">{periodLabels[period]}</span>
+                <HugeiconsIcon icon={ArrowDown01Icon} className="size-3" />
+              </Button>
+            </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuGroup>
                 {(Object.keys(periodLabels) as Period[]).map((p) => (
@@ -160,13 +158,11 @@ export function LeadsChart() {
           </DropdownMenu>
 
           <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button variant="outline" size="icon" className="size-7">
-                  <HugeiconsIcon icon={Settings01Icon} className="size-3.5" />
-                </Button>
-              }
-            />
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" className="size-7">
+                <HugeiconsIcon icon={Settings01Icon} className="size-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
               <DropdownMenuSub>
                 <DropdownMenuSubTrigger>Chart Type</DropdownMenuSubTrigger>

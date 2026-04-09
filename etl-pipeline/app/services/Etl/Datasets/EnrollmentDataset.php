@@ -18,14 +18,13 @@ class EnrollmentDataset
             'job_name' => 'etl_enrollment_dataset',
             'source_table' => 'matriculas',
             'target_table' => 'fact_matriculas',
-            'unique_by' => ['id_matricula_oltp']
+            'unique_by' => ['time_id', 'student_id', 'program_id', 'faculty_id', 'type_id', 'period']
         ];
     }
 
     public function transform(array $record): array
     {
         return [
-            'id_matricula_oltp' => $record['id'],
             'time_id' => $this->timeResolver->resolveTimeIdFromDate($record['fecha_matricula']),
             'student_id' => $this->resolver->resolveStudentId($record['id_estudiante']),
             'program_id' => $this->resolver->resolveProgramId($record['id_estudiante']),

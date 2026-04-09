@@ -6,36 +6,39 @@ use Illuminate\Support\Facades\DB;
 
 class TimeResolver
 {
+    use ResolvesDimensionIds;
+
     public function resolveTimeIdFromGestion(int $gestion): int
     {
         $date = $gestion . '-01-01';
 
-        return DB::table('dim_tiempos')
-            ->where('date', $date)
-            ->value('id');
+        return $this->resolveTimeIdFromDate($date);
     }
 
-     public function resolveTimeIdFromDate(string $date): int
-     {
-         $id = DB::table('dim_tiempos')
-             ->where('date', $date)
-             ->value('id');
+    public function resolveTimeIdFromDate(string $date): int
+    {
+         $normalizedDate = date('Y-m-d', strtotime($date));
 
-         if (!$id) {
-             $id = DB::table('dim_tiempos')->insertGetId([
-                 'date'       => $date,
-                 'year'       => date('Y', strtotime($date)),
-                 'month'      => date('n', strtotime($date)),
-                 'day'        => date('j', strtotime($date)),
-                 'week'       => date('W', strtotime($date)),
-                 'quarter'    => ceil(date('n', strtotime($date)) / 3),
-                 'day_of_week'=> date('l', strtotime($date)),
-                 'month_name' => date('F', strtotime($date)),
-                 'created_at' => now(),
+         DB::table('dim_tiempos')->updateOrInsert(
+             ['date' => $normalizedDate],
+             [
+                 'year' => (int) date('Y', strtotime($normalizedDate)),
+                 'month' => (int) date('n', strtotime($normalizedDate)),
+                 'day' => (int) date('j', strtotime($normalizedDate)),
+                 'week' => (int) date('W', strtotime($normalizedDate)),
+                 'quarter' => (int) ceil(date('n', strtotime($normalizedDate)) / 3),
+                 'day_of_week' => date('l', strtotime($normalizedDate)),
+                 'month_name' => date('F', strtotime($normalizedDate)),
                  'updated_at' => now(),
-             ]);
+             ]
+         );
 
-         }
-         return (int)$id;
+         return $this->requireResolvedId(
+             DB::table('dim_tiempos')
+                 ->where('date', $normalizedDate)
+                 ->value('id'),
+             'time_id',
+             ['date' => $normalizedDate]
+         );
      }
 }

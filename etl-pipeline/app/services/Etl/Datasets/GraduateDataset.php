@@ -17,7 +17,7 @@ class GraduateDataset
             'job_name' => 'etl_graduate_dataset',
             'source_table' => 'graduados',
             'target_table' => 'fact_graduados',
-            'unique_by' => ['id_graduado_oltp']
+            'unique_by' => ['time_id', 'student_id', 'program_id', 'modality', 'final_average']
         ];
     }
 
@@ -27,7 +27,7 @@ class GraduateDataset
             'time_id' => $this->timeResolver->resolveTimeIdFromDate($record['fecha_graduacion']),
             'student_id' => $this->resolver->resolveStudentId($record['id_estudiante']),
             'program_id' => $this->resolver->resolveProgramId($record['id_estudiante']),
-            'modality' => $this->typeResolver->resolveTypeId('graduado', $record['modalidad']),
+            'modality' => $record['modalidad'],
             'final_average' => $record['promedio_final'],
             'amount' => 1,
         ];
