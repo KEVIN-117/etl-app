@@ -34,7 +34,7 @@ export function useEtlStatus({
 
         try {
             setIsLoading(true)
-            const response = await fetch(`/api/etl/status/${requestId}`)
+            const response = await fetch(`/api/etl/status/63b056f4-8977-4fcd-a920-67982e9bb637`)
 
             if (!response.ok) {
                 throw new Error('Failed to fetch ETL status')

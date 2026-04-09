@@ -28,13 +28,13 @@ export function StudentsByFacultyChart() {
   if (isLoading) return <ChartSkeleton />
   if (isError || !data?.data) return <Card><CardContent className="pt-6">Error al cargar datos</CardContent></Card>
 
-  let chartData = data.data.map(item => ({
+  const chartData = data.data.map(item => ({
     name: item.name.replace('Facultad de ', '').substring(0, 15),
     total: item.total,
     fullName: item.name
   }))
 
-  chartData = [...chartData, ...dataTemp]
+  // chartData = [...chartData, ...dataTemp]
 
   return (
     <Card>

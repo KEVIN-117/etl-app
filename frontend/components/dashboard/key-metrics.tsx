@@ -14,14 +14,24 @@ export function KeyMetrics() {
     '/stats/scholarships/percentage'
   )
 
-  const { data: registrations, isLoading: isLoadingReg } = useFetchStats<StatsResponse<any>>(
+  /*
+{
+  "data": [
+    {
+      "year": 2013,
+      "total_registrations": 1359
+    }
+  ],
+}
+  */
+  const { data: registrations, isLoading: isLoadingReg } = useFetchStats<StatsResponse<{ year: number, total_registrations: number }[]>>(
     '/stats/registrations/by-year',
-    { year: '2025' }
+    { year: '2013' }
   )
 
   const totalScholarships = scholarships?.data?.[0]?.total || 0
   const scholarshipPercentage = scholarshipPercent?.data || 0
-  const totalRegistrations = registrations?.data?.length || 0
+  const totalRegistrations = registrations?.data?.[0]?.total_registrations || 0
 
   return (
     <div className="grid gap-4 md:grid-cols-3">
@@ -45,9 +55,9 @@ export function KeyMetrics() {
       />
       <StatCard
         stat={{
-          title: 'Registros (2025)',
+          title: 'Registros (2013)',
           value: totalRegistrations.toString(),
-          description: 'Total de registros en el año 2025',
+          description: 'Total de registros en el año 2013',
           isLoading: isLoadingReg,
           icon: School01Icon,
         }}

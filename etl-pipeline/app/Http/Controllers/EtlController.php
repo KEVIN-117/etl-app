@@ -16,26 +16,44 @@ class EtlController extends Controller
     public function loadDataset(RunEtlRequest $request): JsonResponse
     {
         $requestId = (string) Str::uuid();
+        $endDateTime = $request->input('endDateTime');
 
         $processRequest = EtlProcessRequest::query()->create([
             'request_id' => $requestId,
             'option' => $request->input('option', 'incremental'),
-            'end_date_time' => $request->input('endDateTime'),
+            'end_date_time' => $endDateTime,
             'status' => 'queued',
             'message' => 'ETL request accepted and queued for background processing.',
         ]);
 
-        RunEtlJob::dispatch(
+        $res = RunEtlJob::dispatch(
             $processRequest->request_id,
             $processRequest->option,
-            $processRequest->end_date_time?->toDateTimeString()
+            $endDateTime
         );
+
+        if (!$res) {
+            $processRequest->update([
+                'status' => 'failed',
+                'message' => 'Failed to dispatch ETL job to the queue.',
+            ]);
+
+            return response()->json([
+                'request_id' => $processRequest->request_id,
+                'status' => $processRequest->status,
+                'message' => 'Failed to start ETL process. Please try again later.',
+            ], 500);
+        }
+
+        $statusRouteName = $request->routeIs('etl.run.web')
+            ? 'etl.status.web'
+            : 'etl.status';
 
         return response()->json([
             'request_id' => $processRequest->request_id,
             'status' => $processRequest->status,
             'message' => 'ETL is running in the background. Keep waiting for completion.',
-            'status_url' => route('etl.status', ['requestId' => $processRequest->request_id]),
+            'status_url' => route($statusRouteName, ['requestId' => $processRequest->request_id]),
             'broadcast' => [
                 'channel' => "etl.requests.{$processRequest->request_id}",
                 'event' => 'etl.process.finished',
@@ -45,9 +63,23 @@ class EtlController extends Controller
 
     public function showStatus(string $requestId): JsonResponse
     {
+        if (! Str::isUuid($requestId)) {
+            return response()->json([
+                'message' => 'ETL request not found.',
+                'request_id' => $requestId,
+            ], 404);
+        }
+
         $processRequest = EtlProcessRequest::query()
             ->where('request_id', $requestId)
-            ->firstOrFail();
+            ->first();
+
+        if (! $processRequest) {
+            return response()->json([
+                'message' => 'ETL request not found.',
+                'request_id' => $requestId,
+            ], 404);
+        }
 
         return response()->json([
             'request_id' => $processRequest->request_id,

@@ -54,6 +54,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Badge } from "lucide-react";
 
 const navItems = [
   { title: "Search", icon: Search01Icon, shortcut: "/" },
@@ -258,28 +259,11 @@ export function DashboardSidebar({
       <SidebarFooter className="px-2.5 pb-3 group-data-[collapsible=icon]:hidden">
         <div className="group/sidebar relative flex flex-col gap-2 rounded-lg border p-4 text-sm w-full bg-background">
           <div className="text-balance text-lg font-semibold leading-tight group-hover/sidebar:underline">
-            Open-source layouts by lndev-ui
+            UATF Stats Dashboard
           </div>
           <div className="text-muted-foreground">
-            Collection of beautifully crafted open-source layouts UI built with
-            shadcn/ui.
+            Stats: UATF Stats Dashboard
           </div>
-          <Link
-            target="_blank"
-            rel="noreferrer"
-            className="absolute inset-0"
-            href="https://square.lndev.me"
-          >
-            <span className="sr-only">Square by lndev-ui</span>
-          </Link>
-          <Link
-            href="https://square.lndev.me"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center h-8 w-full px-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/80 transition-colors"
-          >
-            square.lndev.me
-          </Link>
         </div>
       </SidebarFooter>
     </Sidebar>

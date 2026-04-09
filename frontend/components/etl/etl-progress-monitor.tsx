@@ -15,7 +15,7 @@ interface EtlProgressMonitorProps {
 
 export function EtlProgressMonitor({ requestId, onComplete }: EtlProgressMonitorProps) {
     const { data, isCompleted, progress, error } = useEtlStatus({
-        requestId,
+        requestId: '63b056f4-8977-4fcd-a920-67982e9bb637',
         pollInterval: 2000,
         onComplete,
     })

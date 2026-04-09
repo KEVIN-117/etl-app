@@ -73,6 +73,20 @@ return [
             'replace_placeholders' => true,
         ],
 
+        'etl' => [
+            'driver' => 'stack',
+            'channels' => ['etl_file', 'stderr'],
+            'ignore_exceptions' => false,
+        ],
+
+        'etl_file' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/etl.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'days' => env('LOG_DAILY_DAYS', 14),
+            'replace_placeholders' => true,
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),

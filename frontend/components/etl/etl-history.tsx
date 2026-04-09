@@ -72,7 +72,7 @@ export function EtlHistory({ items, onViewDetails, isLoading }: EtlHistoryProps)
 
     const formatDate = (dateString: string | null) => {
         if (!dateString) return '-'
-        return new Date(dateString).toLocaleString('es-ES', {
+        return new Date(dateString).toLocaleString('es-BO', {
             year: 'numeric',
             month: '2-digit',
             day: '2-digit',
@@ -87,7 +87,10 @@ export function EtlHistory({ items, onViewDetails, isLoading }: EtlHistoryProps)
         const start = new Date(startedAt).getTime()
         const finish = new Date(finishedAt).getTime()
         const seconds = Math.round((finish - start) / 1000)
-        return `${seconds}s`
+        const hours = Math.floor(seconds / 3600)
+        const minutes = Math.floor((seconds % 3600) / 60)
+        const secs = seconds % 60
+        return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
     }
 
     return (

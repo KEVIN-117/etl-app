@@ -13,7 +13,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withBroadcasting(__DIR__.'/../routes/channels.php')
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->validateCsrfTokens(except: [
+            'v1/run-etl',
+            'v1/run-etl/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

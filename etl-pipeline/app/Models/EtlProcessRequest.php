@@ -22,6 +22,7 @@ class EtlProcessRequest extends Model
 
     protected $casts = [
         'result' => 'array',
+        'end_date_time' => 'datetime',
         'started_at' => 'datetime',
         'finished_at' => 'datetime',
     ];

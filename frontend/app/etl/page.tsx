@@ -9,45 +9,47 @@ import { useFetchStats } from '@/hooks/use-fetch-stats'
 import { useState } from 'react'
 
 export default function EtlPage() {
-    // const [activeRequestId, setActiveRequestId] = useState<string | null>(null)
-    // const [historyItems, setHistoryItems] = useState<EtlHistoryItem[]>([])
+    const [activeRequestId, setActiveRequestId] = useState<string | null>(null)
+    const [historyItems, setHistoryItems] = useState<EtlHistoryItem[]>([])
     const [selectedItem, setSelectedItem] = useState<EtlHistoryItem | null>(null)
     const [showDetailsModal, setShowDetailsModal] = useState(false)
 
-    // const handleEtlStart = (requestId: string) => {
-    //     setActiveRequestId(requestId)
-    // }
+    const handleEtlStart = (requestId: string) => {
+        setActiveRequestId(requestId)
+    }
 
-    // const handleEtlComplete = (data: EtlRequest) => {
-    //     // Calculate duration
-    //     let duration = undefined
-    //     if (data.started_at && data.finished_at) {
-    //         const start = new Date(data.started_at).getTime()
-    //         const finish = new Date(data.finished_at).getTime()
-    //         duration = Math.round((finish - start) / 1000)
-    //     }
+    const handleEtlComplete = (data: EtlRequest) => {
+        // Calculate duration
+        let duration = undefined
+        if (data.started_at && data.finished_at) {
+            const start = new Date(data.started_at).getTime()
+            const finish = new Date(data.finished_at).getTime()
+            duration = Math.round((finish - start) / 1000)
+        }
 
-    //     // Create history item
-    //     const historyItem: EtlHistoryItem = {
-    //         request_id: data.request_id,
-    //         status: data.status,
-    //         message: data.message,
-    //         started_at: data.started_at,
-    //         finished_at: data.finished_at,
-    //         duration,
-    //         result: data.result,
-    //     }
+        // Create history item
+        const historyItem: EtlHistoryItem = {
+            request_id: data.request_id,
+            status: data.status,
+            message: data.message,
+            started_at: data.started_at,
+            finished_at: data.finished_at,
+            duration: `${duration}s` || '0s',
+            result: data.result,
+            option: data.option,
+            end_date_time: data.end_date_time,
+            error: data.error,
+        }
 
-    //     // Add to history
-    //     setHistoryItems((prev) => {
-    //         const updated = [historyItem, ...prev]
-    //         localStorage.setItem('etl_history', JSON.stringify(updated))
-    //         return updated
-    //     })
+        // Add to history
+        if (data.status !== 'success') {
+            localStorage.setItem('request_id', data.request_id)
+            return;
+        }
 
-    //     // Clear active request
-    //     setActiveRequestId(null)
-    // }
+        // Clear active request
+        setActiveRequestId(null)
+    }
 
     const handleViewDetails = (item: EtlHistoryItem) => {
         setSelectedItem(item)
@@ -82,14 +84,14 @@ export default function EtlPage() {
                     {/* Left Column */}
                     <div className="space-y-8">
                         {/* Start Form */}
-                        <EtlStartForm onSuccess={() => { }} />
+                        <EtlStartForm onSuccess={handleEtlStart} />
 
                         {/* Active Monitor */}
-                        {true && (
+                        {activeRequestId && (
                             <div className="animate-in fade-in slide-in-from-top-4 duration-300">
                                 <EtlProgressMonitor
-                                    requestId={""}
-                                    onComplete={() => { }}
+                                    requestId={activeRequestId!}
+                                    onComplete={handleEtlComplete}
                                 />
                             </div>
                         )}

@@ -25,6 +25,8 @@ export interface EtlRequest {
     error: string | null
     started_at: string | null
     finished_at: string | null
+    option: string
+    end_date_time: string | null
 }
 
 export interface EtlInitResponse {
@@ -136,5 +138,5 @@ export interface EtlHistoryItem {
 
 export interface EtlStartPayload {
     endDateTime?: string
-    option?: 'full' | 'incremental'
+    option?: 'full' | 'incremental' | 'range_date'
 }
